@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reports - Finance Tracker</title>
+    <script src="js/auth.js"></script>
+<script>
+    requireLogin();
+</script>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="dashboard-navbar">
+
+        <div class="logo">
+            💰 Finance Tracker
+        </div>
+
+        <div>
+
+            <span id="welcomeUser">
+                Welcome
+            </span>
+
+            <button onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN LAYOUT -->
+
+    <div class="dashboard-container">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a href="dashboard.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="transactions.html">
+                💳 Transactions
+            </a>
+
+            <a href="add-transaction.html">
+                ➕ Add Transaction
+            </a>
+
+            <a href="budget.html">
+                🎯 Budget
+            </a>
+
+            <a href="reports.html"
+               class="active">
+                📊 Reports
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="dashboard-main">
+
+
+            <h1>
+                Financial Reports
+            </h1>
+
+            <p class="dashboard-subtitle">
+                Analyze your income, expenses and savings
+            </p>
+
+
+            <!-- MONTH SELECTOR -->
+
+            <div class="report-filter">
+
+                <label>
+                    Select Month
+                </label>
+
+                <input
+                    type="month"
+                    id="reportMonth">
+           </div>
+
+
+            <!-- SUMMARY -->
+
+            <div class="report-summary">
+
+
+                <div class="report-card">
+
+                    <p>
+                        Total Income
+                    </p>
+
+                    <h2 id="reportIncome" class="income-text">
+    ₹0
+</h2>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <p>
+                        Total Expenses
+                    </p>
+
+                    <h2 id="reportExpense" class="expense-text">
+    ₹0
+</h2>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <p>
+                        Total Savings
+                    </p>
+
+                    <h2 id="reportSavings" class="saving-text">
+    ₹0
+</h2>
+
+                </div>
+
+
+                <div class="report-card">
+
+                    <p>
+                        Savings Rate
+                    </p>
+
+                    <h2 id="reportSavingsRate">
+                       0% 
+                    </h2>
+  </div>
+
+            </div>
+
+
+            <!-- CHART AREA -->
+
+            <div class="report-grid">
+
+
+                <!-- EXPENSE CHART -->
+
+                <div class="report-section">
+
+                    <h2>
+                        Expense Breakdown
+                    </h2>
+
+
+                    <div class="chart-container">
+
+                        <div class="bar">
+
+                            <div class="bar-label">
+                                Food
+                            </div>
+
+                            <div class="bar-background">
+
+                                <div
+                                    class="bar-fill"
+                                    style="width:70%;">
+
+                                </div>
+
+                            </div>
+
+                            <span>
+                                ₹5,000
+                            </span>
+
+                        </div>
+
+
+                        <div class="bar">
+
+                            <div class="bar-label">
+                                Shopping
+                            </div>
+
+                            <div class="bar-background">
+
+                                <div
+                                    class="bar-fill"
+                                    style="width:45%;">
+
+                                </div>
+
+                            </div>
+
+                            <span>
+                                ₹3,000
+                            </span>
+
+                        </div>
+
+
+                        <div class="bar">
+
+                            <div class="bar-label">
+                                Transport
+                            </div>
+
+                            <div class="bar-background">
+
+                                <div
+                                    class="bar-fill"
+                                    style="width:35%;">
+
+                                </div>
+
+                            </div>
+
+                            <span>
+                                ₹2,500
+                            </span>
+
+                        </div>
+
+
+                        <div class="bar">
+
+                            <div class="bar-label">
+                                Bills
+                            </div>
+
+                            <div class="bar-background">
+
+                                <div
+                                    class="bar-fill"
+                                    style="width:30%;">
+
+                                </div>
+
+                            </div>
+
+                            <span>
+                                ₹2,000
+                            </span>
+
+                        </div>
+
+
+                        <div class="bar">
+
+                            <div class="bar-label">
+                                Other
+                            </div>
+
+                            <div class="bar-background">
+
+                                <div
+                                    class="bar-fill"
+                                    style="width:20%;">
+
+                                </div>
+
+                            </div>
+
+                            <span>
+                                ₹3,000
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FINANCIAL SUMMARY -->
+
+                <div class="report-section">
+
+                    <h2>
+                        Financial Summary
+                    </h2>
+
+
+                    <div class="financial-summary">
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Income
+                            </span>
+
+                            <strong class="income-text">
+                                +₹40,000
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Food
+                            </span>
+
+                            <strong>
+                                -₹5,000
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Shopping
+                            </span>
+
+                            <strong>
+                                -₹3,000
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Transport
+                            </span>
+
+                            <strong>
+                                -₹2,500
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Bills
+                            </span>
+
+                            <strong>
+                                -₹2,000
+                            </strong>
+
+                        </div>
+
+
+                        <div class="summary-row total-row">
+
+                            <span>
+                                Remaining Balance
+                            </span>
+
+                            <strong class="saving-text">
+                                ₹24,500
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAVINGS INFORMATION -->
+
+            <div class="report-section savings-section">
+
+                <h2>
+                    Savings Overview
+                </h2>
+
+
+                <div class="savings-content">
+
+                    <div class="savings-circle">
+
+                        <span>
+                            61%
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <h3>
+                            Good Savings!
+                        </h3>
+
+                        <p>
+                            You saved ₹24,500 this month
+                            from your total income of ₹40,000.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </main>
+
+    </div>
+            <!-- USER NAME -->
+    <script>
+        const userName = localStorage.getItem("userName");
+
+        if (userName) {
+            document.getElementById("welcomeUser").innerText =
+                "Welcome, " + userName;
+        }
+    </script>
+
+    <!-- REPORTS JAVASCRIPT -->
+    <script src="js/reports.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+    

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Transaction - Finance Tracker</title>
+
+<script src="js/auth.js"></script>
+<script>requireLogin();</script>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="dashboard-navbar">
+
+        <div class="logo">
+            💰 Finance Tracker
+        </div>
+
+        <div class="nav-right">
+
+            <span id="welcomeUser">
+                Welcome
+            </span>
+
+            <button onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="dashboard-container">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a href="dashboard.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="transactions.html">
+                💳 Transactions
+            </a>
+
+            <a href="add-transaction.html"
+               class="active">
+                ➕ Add Transaction
+            </a>
+
+            <a href="budget.html">
+                🎯 Budget
+            </a>
+
+            <a href="reports.html">
+                📊 Reports
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="dashboard-main">
+
+            <h1>Add Transaction</h1>
+
+            <p class="dashboard-subtitle">
+                Record your income or expense
+            </p>
+
+
+            <!-- FORM CARD -->
+
+            <div class="transaction-form-container">
+
+                <form id="transactionForm">
+
+
+                    <!-- TRANSACTION TYPE -->
+
+                    <label>
+                        Transaction Type
+                    </label>
+
+                    <div class="transaction-type">
+
+                        <label class="type-option">
+
+                            <input
+                                type="radio"
+                                name="type"
+                                value="INCOME"
+                                checked>
+
+                            <span>
+                                💰 Income
+                            </span>
+
+                        </label>
+
+
+                        <label class="type-option">
+
+                            <input
+                                type="radio"
+                                name="type"
+                                value="EXPENSE">
+
+                            <span>
+                                💸 Expense
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- AMOUNT -->
+
+                    <label for="amount">
+                        Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="1"
+                        required>
+
+
+                    <!-- CATEGORY -->
+
+                    <label for="category">
+                        Category
+                    </label>
+
+                    <select id="category" required>
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+                        <option value="Salary">
+                            Salary
+                        </option>
+
+                        <option value="Freelance">
+                            Freelance
+                        </option>
+
+                        <option value="Food">
+                            Food
+                        </option>
+
+                        <option value="Transport">
+                            Transport
+                        </option>
+
+                        <option value="Shopping">
+                            Shopping
+                        </option>
+
+                        <option value="Bills">
+                            Bills
+                        </option>
+
+                        <option value="Education">
+                            Education
+                        </option>
+
+                        <option value="Entertainment">
+                            Entertainment
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <label for="description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="4"
+                        placeholder="Enter description">
+                    </textarea>
+
+
+                    <!-- DATE -->
+
+                    <label for="date">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="form-buttons">
+
+                        <button
+                            type="submit"
+                            class="save-button">
+
+                            Save Transaction
+
+                        </button>
+
+
+                        <a
+                            href="dashboard.html"
+                            class="cancel-button">
+
+                            Cancel
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <p id="message"></p>
+
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+    <script src="js/auth.js"></script>
+<script>requireLogin();</script>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/transactions.js"></script>
+
+    <script>
+
+        // USER NAME
+
+        const userName =
+            localStorage.getItem("userName");
+
+        if (userName) {
+
+            document.getElementById(
+                "welcomeUser"
+            ).innerText =
+                "Welcome, " + userName;
+
+        }
+
+        // SET TODAY'S DATE
+
+        document.getElementById("date").value =
+            new Date().toISOString().split("T")[0];
+
+
+        // FORM SUBMISSION
+
+        document
+            .getElementById("transactionForm")
+            .addEventListener(
+                "submit",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    const type =
+                        document.querySelector(
+                            'input[name="type"]:checked'
+                        ).value;
+
+
+                    const amount =
+                        Number(
+                            document.getElementById(
+                                "amount"
+                            ).value
+                        );
+
+
+                    const category =
+                        document.getElementById(
+                            "category"
+                        ).value;
+
+
+                    const description =
+                        document.getElementById(
+                            "description"
+                        ).value.trim();
+
+
+                    const date =
+                        document.getElementById(
+                            "date"
+                        ).value;
+
+
+                    const transaction = {
+
+                        id: Date.now(),
+
+                        type: type,
+
+                        amount: amount,
+
+                        category: category,
+
+                        description: description,
+
+                        date: date
+
+                    };
+
+
+                    saveTransaction(
+                        transaction
+                    );
+
+
+                    document.getElementById(
+                        "message"
+                    ).innerText =
+                        "Transaction saved successfully!";
+
+
+                    document.getElementById(
+                        "transactionForm"
+                    ).reset();
+
+
+                    // Set today's date again
+
+                    document.getElementById(
+                        "date"
+                    ).value =
+                        new Date()
+                            .toISOString()
+                            .split("T")[0];
+
+
+                    // Go to transactions page
+
+                    setTimeout(
+                        function() {
+
+                            window.location.href =
+                                "transactions.html";
+
+                        },
+                        800
+                    );
+
+                }
+            );
+
+    </script>
+
+</body>
+
+</html>
