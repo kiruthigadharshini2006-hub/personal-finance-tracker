@@ -93,3 +93,6 @@ To develop a user-friendly personal finance management system that allows users 
 ## 👩‍💻 Author
 
 Computer Science and Engineering Student
+
+# personal-finance-tracker
+A full-stack personal finance tracker built using HTML, CSS, JavaScript, Node.js, Express and PostgreSQL.
