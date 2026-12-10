@@ -1,24 +1,24 @@
-# 💰 Personal Finance Tracker
+# Personal Finance Tracker
 
-A full-stack web application that helps users manage their personal finances by tracking income, expenses, budgets and financial reports.
+A full-stack web application designed to help users manage their personal finances by tracking income, expenses, budgets, and financial reports.
 
-## 🚀 Features
+## Features
 
-- User registration and login
-- Secure user authentication
-- Add, edit and delete transactions
-- Track income and expenses
-- Calculate available balance
-- View recent transactions
-- Set monthly budgets
-- Set category-wise budgets
-- Generate dynamic financial reports
+- User Registration and Login
+- Secure Password Handling
+- JWT-Based Authentication
+- Dashboard with Financial Summaries
+- Add, Edit and Delete Transactions
+- Income and Expense Tracking
+- Budget Management
+- Dynamic Financial Reports
+- Protected Pages and Logout
 
-## 🛠️ Technologies Used
+## Tech Stack
 
 **Frontend**
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
 
 **Backend**
@@ -28,71 +28,63 @@ A full-stack web application that helps users manage their personal finances by 
 **Database**
 - PostgreSQL
 
-**Tools**
-- Visual Studio Code
-- Postman
-- Git and GitHub
+**Authentication**
+- JSON Web Tokens (JWT)
+- Password Hashing
 
-## 📂 Project Structure
+## Project Structure
 
-```text
-personal-finance-tracker/
-├── frontend/
-│   ├── css/
-│   ├── js/
-│   └── HTML pages
-├── backend/
-│   ├── routes/
-│   ├── middleware/
-│   ├── server.js
-│   ├── db.js
-│   └── package.json
-├── screenshots/
-├── .gitignore
-└── README.md
-```
+- frontend/ - User interface
+- backend/ - Server and API
+- screenshots/ - Application screenshots
+- README.md - Project documentation
 
-## ⚙️ Installation and Setup
+## Installation and Setup
 
 1. Clone the repository:
 
-```bash
-git clone YOUR_REPOSITORY_URL
-```
+   git clone https://github.com/kiruthigadharshini2006-hub/personal-finance-tracker.git
 
-2. Install backend dependencies:
+2. Navigate into the project folder.
 
-```bash
-cd backend
-npm install
-```
+3. Install backend dependencies:
 
-3. Configure PostgreSQL and create your database.
+   cd backend
+   npm install
 
-4. Create a `.env` file inside the backend folder with your required database and authentication settings.
+4. Configure your environment variables in a .env file.
 
-5. Start the backend:
+5. Set up the PostgreSQL database.
 
-```bash
-node server.js
-```
+6. Start the backend server:
 
-6. Open the frontend using VS Code Live Server.
+   node server.js
 
-## 🎯 Project Objective
+7. Open the frontend using VS Code Live Server or your configured local frontend server.
 
-To develop a user-friendly personal finance management system that allows users to monitor financial activities, organize expenses and manage budgets efficiently.
+## Screenshots
 
-## 🔮 Future Enhancements
+### Login Page
+![Login Page](screenshots/login.png)
 
-- Export reports
-- Advanced financial charts
-- Improved mobile responsiveness
-- Spending analytics
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
 
-## 👩‍💻 Author
+### Transactions
+![Transactions](screenshots/transactions.png)
 
-Computer Science and Engineering Student
+### Reports
+![Reports](screenshots/reports.png)
 
-# personal-finance-tracker
-A full-stack personal finance tracker built using HTML, CSS, JavaScript, Node.js, Express and PostgreSQL.
+## Future Improvements
+
+- Data visualization with charts
+- Export financial reports
+- Recurring transaction support
+- Deployment to a cloud platform
+
+## Author
+
+Kiruthiga Dharshini
+
+Final-Year Computer Science and Engineering Student
