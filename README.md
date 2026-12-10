@@ -73,6 +73,9 @@ A full-stack web application designed to help users manage their personal financ
 ### Transactions
 ![Transactions](screenshots/transactions.png)
 
+### Budget Management
+![Budget Management](screenshots/budget.png)
+
 ### Reports
 ![Reports](screenshots/reports.png)
 
