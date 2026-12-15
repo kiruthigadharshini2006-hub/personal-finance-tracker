@@ -9,6 +9,9 @@ const requireAuth = require("./middleware/auth");
 const budgetRoutes = require("./routes/budget");
 
 const app = express();
+pool.query("SELECT NOW()")
+    .then(result => console.log("Neon Connected:", result.rows[0]))
+    .catch(err => console.error("Database Error:", err.message));
 
 app.use(cors());
 app.use(express.json());
@@ -38,7 +41,28 @@ app.get("/api/me", requireAuth, function (req, res) {
 });
 
 const PORT = process.env.PORT || 5001;
+app.get("/test-db", async (req, res) => {
+    try {
+        const result = await pool.query(`
+            SELECT current_database(),
+                   current_schema(),
+                   COUNT(*) AS total_tables
+            FROM information_schema.tables
+            WHERE table_schema = 'public'
+        `);
 
+        res.json({
+            message: "Database connected successfully!",
+            database: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({
+            message: "Database connection failed"
+        });
+    }
+});
 app.listen(PORT, function (error) {
     if (error) {
         console.error("Could not start server:", error.message);
