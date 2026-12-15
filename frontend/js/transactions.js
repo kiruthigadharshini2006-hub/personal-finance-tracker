@@ -1,5 +1,5 @@
 
-const API_URL = "https://personal-finance-tracker-pwdz.onrender.com/";
+const API_URL = "https://personal-finance-tracker-pwdz.onrender.com";
 
 // GET ALL TRANSACTIONS
 async function getTransactions() {
