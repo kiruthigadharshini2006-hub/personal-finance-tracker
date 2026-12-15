@@ -289,104 +289,69 @@
 
         // FORM SUBMISSION
 
-        document
-            .getElementById("transactionForm")
-            .addEventListener(
-                "submit",
-                function(event) {
+        
+document
+    .getElementById("transactionForm")
+    .addEventListener("submit", async function(event) {
 
-                    event.preventDefault();
+        event.preventDefault();
 
+        const message = document.getElementById("message");
+        const saveButton = document.querySelector(".save-button");
 
-                    const type =
-                        document.querySelector(
-                            'input[name="type"]:checked'
-                        ).value;
+        const type = document.querySelector(
+            'input[name="type"]:checked'
+        ).value;
 
+        const amount = Number(
+            document.getElementById("amount").value
+        );
 
-                    const amount =
-                        Number(
-                            document.getElementById(
-                                "amount"
-                            ).value
-                        );
+        const category = document.getElementById("category").value;
 
+        const description = document.getElementById("description").value.trim();
 
-                    const category =
-                        document.getElementById(
-                            "category"
-                        ).value;
+        const date = document.getElementById("date").value;
 
+        const transaction = {
+            type,
+            amount,
+            category,
+            description,
+            date
+        };
 
-                    const description =
-                        document.getElementById(
-                            "description"
-                        ).value.trim();
+        try {
+            saveButton.disabled = true;
+            saveButton.innerText = "Saving...";
 
+            await saveTransaction(transaction);
 
-                    const date =
-                        document.getElementById(
-                            "date"
-                        ).value;
+            message.innerText = "Transaction saved successfully!";
+            message.style.color = "green";
 
+            document.getElementById("transactionForm").reset();
 
-                    const transaction = {
+            document.getElementById("date").value =
+                new Date().toISOString().split("T")[0];
 
-                        id: Date.now(),
+            setTimeout(function() {
+                window.location.href = "transactions.html";
+            }, 800);
 
-                        type: type,
+        } catch (error) {
+            console.error("Transaction error:", error);
 
-                        amount: amount,
+            message.innerText =
+                error.message || "Failed to save transaction.";
 
-                        category: category,
+            message.style.color = "red";
 
-                        description: description,
-
-                        date: date
-
-                    };
-
-
-                    saveTransaction(
-                        transaction
-                    );
-
-
-                    document.getElementById(
-                        "message"
-                    ).innerText =
-                        "Transaction saved successfully!";
-
-
-                    document.getElementById(
-                        "transactionForm"
-                    ).reset();
-
-
-                    // Set today's date again
-
-                    document.getElementById(
-                        "date"
-                    ).value =
-                        new Date()
-                            .toISOString()
-                            .split("T")[0];
-
-
-                    // Go to transactions page
-
-                    setTimeout(
-                        function() {
-
-                            window.location.href =
-                                "transactions.html";
-
-                        },
-                        800
-                    );
-
-                }
-            );
+        } finally {
+            saveButton.disabled = false;
+            saveButton.innerText = "Save Transaction";
+        }
+    });
 
     </script>
 
