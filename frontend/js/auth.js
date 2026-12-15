@@ -1,4 +1,3 @@
-
 // Check whether the user is logged in
 function requireLogin() {
     const token = localStorage.getItem("token");

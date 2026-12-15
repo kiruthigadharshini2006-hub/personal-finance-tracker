@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5001/api/auth/login";
+const API_URL = "https://personal-finance-tracker-pwdz.onrender.com";
 
 document.getElementById("loginForm").addEventListener("submit", async function(event) {
 
@@ -11,7 +11,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     const message = document.getElementById("loginMessage");
 
     try {
-        const response = await fetch(API_URL, {
+        const response = await fetch(`${API_URL}/api/auth/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -30,10 +30,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
             return;
         }
 
-        // Save JWT token
         localStorage.setItem("token", data.token);
-
-        // Save user details
         localStorage.setItem("userName", data.user.name);
         localStorage.setItem("userEmail", data.user.email);
 

@@ -1,5 +1,5 @@
 
-const REPORT_API_URL = "http://localhost:5001/api/transactions";
+const REPORT_API_URL = "https://personal-finance-tracker-pwdz.onrender.com/";
 
 function reportMoney(amount) {
     return "₹" + amount.toLocaleString("en-IN", {

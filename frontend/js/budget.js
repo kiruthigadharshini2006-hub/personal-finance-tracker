@@ -1,6 +1,7 @@
+const API_BASE_URL = "https://personal-finance-tracker-pwdz.onrender.com/";
 
-const BUDGET_API_URL = "http://localhost:5001/api/budgets";
-const TRANSACTION_API_URL = "http://localhost:5001/api/transactions";
+const BUDGET_API_URL = `${API_BASE_URL}/api/budgets`;
+const TRANSACTION_API_URL = `${API_BASE_URL}/api/transactions`;
 
 // ---------- HELPERS ----------
 

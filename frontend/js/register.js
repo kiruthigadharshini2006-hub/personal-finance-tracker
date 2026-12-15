@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5001/api/auth/register";
+const API_URL = "https://personal-finance-tracker-pwdz.onrender.com/";
 
 document.getElementById("registerForm").addEventListener("submit", async function(event) {
 
@@ -25,7 +25,7 @@ document.getElementById("registerForm").addEventListener("submit", async functio
     }
 
     try {
-        const response = await fetch(API_URL, {
+        const response = await fetch(`${API_URL}/api/auth/register`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
