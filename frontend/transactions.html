@@ -286,8 +286,6 @@
         </main>
 
     </div>
-    <script src="js/auth.js"></script>
-<script>requireLogin();</script>
 
     <script src="js/transactions.js"></script>
 
@@ -320,7 +318,7 @@ async function displayTransactions() {
                 '<tr><td colspan="6" style="text-align:center;">No transactions found.</td></tr>';
             return;
         }
-
+        const fragment = document.createDocumentFragment();
         transactions.forEach(function(t) {
 
             const isIncome = t.type.toUpperCase() === "INCOME";
@@ -402,11 +400,11 @@ actionCell.append(editButton, deleteButton);
                 actionCell
             );
 
-            tableBody.appendChild(row);
+            fragment.appendChild(row);
 
         });
 
-        filterTransactions();
+        tableBody.appendChild(fragment);
 
     } catch (error) {
 

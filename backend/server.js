@@ -15,7 +15,22 @@ pool.query("SELECT NOW()")
 
 app.use(cors());
 app.use(express.json());
+// Temporary API performance monitoring
+app.use((req, res, next) => {
+    const start = process.hrtime.bigint();
 
+    res.on("finish", () => {
+        const duration = Number(
+            process.hrtime.bigint() - start
+        ) / 1e6;
+
+        console.log(
+            `${req.method} ${req.path} | Status: ${res.statusCode} | ${duration.toFixed(2)} ms`
+        );
+    });
+
+    next();
+});
 // Auth routes: /api/auth/register and /api/auth/login
 app.use("/api/auth", authRoutes);
 app.use("/api/transactions", transactionRoutes);
