@@ -2,27 +2,24 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard - Finance Tracker</title>
 
-<script src="js/auth.js"></script>
-<script>requireLogin();</script>
+    <!-- Authentication -->
+    <script src="js/auth.js"></script>
+    <script>
+        requireLogin();
+    </script>
 
-    <link rel="stylesheet"
-          href="css/style.css">
-
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 
 <body>
 
     <!-- NAVBAR -->
-
     <nav class="dashboard-navbar">
 
         <div class="logo">
@@ -30,31 +27,23 @@
         </div>
 
         <div>
-
-            <span id="welcomeUser">
-                Welcome
-            </span>
+            <span id="welcomeUser">Welcome</span>
 
             <button onclick="logout()">
                 Logout
             </button>
-
         </div>
 
     </nav>
 
 
     <!-- DASHBOARD LAYOUT -->
-
     <div class="dashboard-container">
 
-
         <!-- SIDEBAR -->
-
         <aside class="sidebar">
 
-            <a href="dashboard.html"
-               class="active">
+            <a href="dashboard.html" class="active">
                 🏠 Dashboard
             </a>
 
@@ -78,12 +67,9 @@
 
 
         <!-- MAIN CONTENT -->
-
         <main class="dashboard-main">
 
-            <h1>
-                Dashboard
-            </h1>
+            <h1>Dashboard</h1>
 
             <p class="dashboard-subtitle">
                 Here's an overview of your finances
@@ -91,22 +77,15 @@
 
 
             <!-- SUMMARY CARDS -->
-
             <div class="summary-cards">
 
-
                 <!-- INCOME -->
-
                 <div class="summary-card income-card">
 
                     <div>
-
                         <p>Total Income</p>
 
-                        <h2 id="totalIncome">
-                            ₹40,000
-                        </h2>
-
+                        <h2 id="totalIncome">Loading...</h2>
                     </div>
 
                     <div class="card-icon">
@@ -117,17 +96,12 @@
 
 
                 <!-- EXPENSE -->
-
                 <div class="summary-card expense-card">
 
                     <div>
-
                         <p>Total Expense</p>
 
-                        <h2 id="totalExpense">
-                            ₹15,500
-                        </h2>
-
+                        <h2 id="totalExpense">Loading...</h2>
                     </div>
 
                     <div class="card-icon">
@@ -138,17 +112,12 @@
 
 
                 <!-- BALANCE -->
-
                 <div class="summary-card balance-card">
 
                     <div>
-
                         <p>Available Balance</p>
 
-                        <h2 id="balance">
-                            ₹24,500
-                        </h2>
-
+                        <h2 id="balance">Loading...</h2>
                     </div>
 
                     <div class="card-icon">
@@ -159,17 +128,12 @@
 
 
                 <!-- TRANSACTIONS -->
-
                 <div class="summary-card transaction-card">
 
                     <div>
-
                         <p>Total Transactions</p>
 
-                        <h2 id="transactionCount">
-                            12
-                        </h2>
-
+                        <h2 id="transactionCount">Loading...</h2>
                     </div>
 
                     <div class="card-icon">
@@ -182,36 +146,25 @@
 
 
             <!-- QUICK ACTIONS -->
-
             <div class="section">
 
-                <h2>
-                    Quick Actions
-                </h2>
+                <h2>Quick Actions</h2>
 
                 <div class="quick-actions">
 
                     <a href="add-transaction.html"
                        class="action-button">
-
                         ➕ Add Transaction
-
                     </a>
-
 
                     <a href="transactions.html"
                        class="action-button">
-
                         💳 View Transactions
-
                     </a>
-
 
                     <a href="budget.html"
                        class="action-button">
-
                         🎯 Manage Budget
-
                     </a>
 
                 </div>
@@ -220,14 +173,11 @@
 
 
             <!-- RECENT TRANSACTIONS -->
-
             <div class="section">
 
                 <div class="section-header">
 
-                    <h2>
-                        Recent Transactions
-                    </h2>
+                    <h2>Recent Transactions</h2>
 
                     <a href="transactions.html">
                         View All
@@ -241,36 +191,25 @@
                     <table>
 
                         <thead>
-
                             <tr>
-
-                                <th>
-                                    Date
-                                </th>
-
-                                <th>
-                                    Description
-                                </th>
-
-                                <th>
-                                    Category
-                                </th>
-
-                                <th>
-                                    Type
-                                </th>
-
-                                <th>
-                                    Amount
-                                </th>
-
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Amount</th>
                             </tr>
-
                         </thead>
 
                         <tbody id="recentTransactions">
+
+                            <tr>
+                                <td colspan="5"
+                                    style="text-align:center;">
+                                    Loading transactions...
+                                </td>
+                            </tr>
+
                         </tbody>
-                        
 
                     </table>
 
@@ -278,175 +217,257 @@
 
             </div>
 
-
         </main>
 
     </div>
-    <script src="js/auth.js"></script>
-<script>requireLogin();</script>
 
+
+    <!-- TRANSACTION API -->
     <script src="js/transactions.js"></script>
-    <script>
-        
-// ======================================
-// DASHBOARD CALCULATIONS
-// ======================================
 
+
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script>
+
+        // ======================================
+        // USER NAME
+        // ======================================
+
+        const userName = localStorage.getItem("userName");
+
+        if (userName) {
+
+            document.getElementById("welcomeUser").textContent =
+                "Welcome, " + userName;
+
+        }
+
+
+        // ======================================
+        // FORMAT CURRENCY
+        // ======================================
+
+        function formatCurrency(amount) {
+
+            return "₹" + Number(amount).toLocaleString("en-IN", {
+                maximumFractionDigits: 2
+            });
+
+        }
+
+
+        // ======================================
+        // DASHBOARD CALCULATIONS
+        // ======================================
+
+        
+        
 async function updateDashboard() {
+
+    const token = localStorage.getItem("token");
 
     try {
 
-        const transactions = await getTransactions();
-
-        let totalIncome = 0;
-        let totalExpense = 0;
-
-        transactions.forEach(function(transaction) {
-
-            const amount = Number(transaction.amount);
-
-            if (transaction.type.toUpperCase() === "INCOME") {
-                totalIncome += amount;
+        const response = await fetch(`${API_URL}/dashboard`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${token}`
             }
-
-            else if (transaction.type.toUpperCase() === "EXPENSE") {
-                totalExpense += amount;
-            }
-
         });
 
-        const balance = totalIncome - totalExpense;
+        const data = await response.json();
 
-        document.getElementById("totalIncome").innerText =
-            "₹" + totalIncome.toLocaleString("en-IN");
+        if (!response.ok) {
+            throw new Error(data.message || "Dashboard loading failed.");
+        }
 
-        document.getElementById("totalExpense").innerText =
-            "₹" + totalExpense.toLocaleString("en-IN");
+        document.getElementById("totalIncome").textContent =
+            formatCurrency(data.totalIncome);
 
-        document.getElementById("balance").innerText =
-            "₹" + balance.toLocaleString("en-IN");
+        document.getElementById("totalExpense").textContent =
+            formatCurrency(data.totalExpenses);
 
-        document.getElementById("transactionCount").innerText =
-            transactions.length;
+        document.getElementById("balance").textContent =
+            formatCurrency(data.balance);
 
-        showRecentTransactions(transactions);
+        document.getElementById("transactionCount").textContent =
+            data.transactionCount;
 
-    }
+        showRecentTransactions(data.recentTransactions || []);
 
-    catch (error) {
+    } catch (error) {
 
-        console.error("Dashboard error:", error);
+        console.error("Dashboard loading error:", error);
+
+        document.getElementById("totalIncome").textContent = "Unavailable";
+        document.getElementById("totalExpense").textContent = "Unavailable";
+        document.getElementById("balance").textContent = "Unavailable";
+        document.getElementById("transactionCount").textContent = "Unavailable";
 
         document.getElementById("recentTransactions").innerHTML =
-            '<tr><td colspan="5">Failed to load transactions.</td></tr>';
+            '<tr><td colspan="5">Unable to load dashboard. Please refresh.</td></tr>';
 
     }
-
 }
 
 
-// ======================================
-// RECENT TRANSACTIONS
-// ======================================
 
-function showRecentTransactions(transactions) {
+        // ======================================
+        // RECENT TRANSACTIONS
+        // ======================================
 
-    const body = document.getElementById("recentTransactions");
+        function showRecentTransactions(transactions) {
 
-    body.innerHTML = "";
+            const body =
+                document.getElementById("recentTransactions");
 
-    if (transactions.length === 0) {
-
-        body.innerHTML =
-            '<tr><td colspan="5" style="text-align:center;">No transactions yet.</td></tr>';
-
-        return;
-
-    }
-
-    // Sort newest transactions first
-
-    const recent = transactions
-        .slice()
-        .sort(function(a, b) {
-
-            return new Date(b.date) - new Date(a.date) ||
-                   Number(b.id) - Number(a.id);
-
-        })
-        .slice(0, 5);
+            body.innerHTML = "";
 
 
-    recent.forEach(function(t) {
+            // No transactions
+            if (transactions.length === 0) {
 
-        const isIncome = t.type.toUpperCase() === "INCOME";
+                const row = document.createElement("tr");
 
-        const colorClass = isIncome ? "income-text" : "expense-text";
+                const cell = document.createElement("td");
 
-        const formattedDate = new Date(
-            String(t.date).substring(0, 10) + "T00:00:00"
-        ).toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
-        });
+                cell.colSpan = 5;
 
-        const values = [
-            formattedDate,
-            t.description || "-",
-            t.category,
-            isIncome ? "Income" : "Expense",
-            (isIncome ? "+" : "-") +
-            "₹" +
-            Number(t.amount).toLocaleString("en-IN")
-        ];
+                cell.textContent = "No transactions yet.";
 
-        const row = document.createElement("tr");
+                cell.style.textAlign = "center";
 
-        values.forEach(function(value, index) {
+                row.appendChild(cell);
 
-            const td = document.createElement("td");
+                body.appendChild(row);
 
-            td.textContent = value;
+                return;
 
-            if (index >= 3) {
-                td.className = colorClass;
             }
 
-            row.appendChild(td);
 
-        });
+            // Sort transactions by newest date
+            const recent = transactions
+                .slice()
+                .sort(function(a, b) {
 
-        body.appendChild(row);
+                    const dateDifference =
+                        new Date(b.date).getTime() -
+                        new Date(a.date).getTime();
 
-    });
+                    return dateDifference || Number(b.id) - Number(a.id);
 
-}
-
-
-// ======================================
-// USER NAME
-// ======================================
-
-const userName = localStorage.getItem("userName");
-
-if (userName) {
-
-    document.getElementById("welcomeUser").innerText =
-        "Welcome, " + userName;
-
-}
+                })
+                .slice(0, 5);
 
 
-// ======================================
-// LOAD DASHBOARD
-// ======================================
+            // Create table rows
+            recent.forEach(function(transaction) {
 
-updateDashboard();
+                const isIncome =
+                    String(transaction.type).toUpperCase() === "INCOME";
+
+                const row = document.createElement("tr");
+
+
+                // Date
+                const dateCell = document.createElement("td");
+
+                const date = new Date(
+                    String(transaction.date).substring(0, 10) +
+                    "T00:00:00"
+                );
+
+                dateCell.textContent =
+                    Number.isNaN(date.getTime())
+                        ? "-"
+                        : date.toLocaleDateString("en-IN", {
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric"
+                        });
+
+
+                // Description
+                const descriptionCell =
+                    document.createElement("td");
+
+                descriptionCell.textContent =
+                    transaction.description || "-";
+
+
+                // Category
+                const categoryCell =
+                    document.createElement("td");
+
+                categoryCell.textContent =
+                    transaction.category || "-";
+
+
+                // Type
+                const typeCell = document.createElement("td");
+
+                typeCell.textContent =
+                    isIncome ? "Income" : "Expense";
+
+                typeCell.className =
+                    isIncome ? "income-text" : "expense-text";
+
+
+                // Amount
+                const amountCell =
+                    document.createElement("td");
+
+                amountCell.textContent =
+                    (isIncome ? "+" : "-") +
+                    formatCurrency(transaction.amount);
+
+                amountCell.className =
+                    isIncome ? "income-text" : "expense-text";
+
+
+                // Append cells
+                row.appendChild(dateCell);
+
+                row.appendChild(descriptionCell);
+
+                row.appendChild(categoryCell);
+
+                row.appendChild(typeCell);
+
+                row.appendChild(amountCell);
+
+
+                body.appendChild(row);
+
+            });
+
+        }
+
+
+        // ======================================
+        // LOAD DASHBOARD
+        // ======================================
+
+        let dashboardLoaded = false;
+
+        async function loadDashboard() {
+
+            if (dashboardLoaded) {
+                return;
+            }
+
+            dashboardLoaded = true;
+
+            await updateDashboard();
+
+        }
+
+
+        // Load after page content is ready
+        document.addEventListener("DOMContentLoaded", loadDashboard);
 
     </script>
-    
-
 
 </body>
 
