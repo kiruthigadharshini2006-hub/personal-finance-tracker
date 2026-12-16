@@ -218,4 +218,64 @@ router.get("/summary", requireAuth, async function (req, res) {
         });
     }
 });
+// GET /dashboard - fetch dashboard summary and recent transactions
+router.get("/dashboard", requireAuth, async function (req, res) {
+    try {
+        const result = await pool.query(
+            `
+            WITH summary AS (
+                SELECT
+                    COALESCE(
+                        SUM(amount) FILTER (WHERE type = 'INCOME'), 0
+                    ) AS total_income,
+                    COALESCE(
+                        SUM(amount) FILTER (WHERE type = 'EXPENSE'), 0
+                    ) AS total_expenses,
+                    COUNT(*) AS total_transactions
+                FROM transactions
+                WHERE user_id = $1
+            ),
+            recent AS (
+                SELECT COALESCE(
+                    json_agg(row_to_json(t)), '[]'::json
+                ) AS transactions
+                FROM (
+                    SELECT id, type, amount, category, description, date
+                    FROM transactions
+                    WHERE user_id = $1
+                    ORDER BY date DESC, id DESC
+                    LIMIT 5
+                ) t
+            )
+            SELECT
+                summary.total_income,
+                summary.total_expenses,
+                summary.total_transactions,
+                recent.transactions
+            FROM summary
+            CROSS JOIN recent
+            `,
+            [req.user.id]
+        );
+
+        const data = result.rows[0];
+
+        const totalIncome = Number(data.total_income);
+        const totalExpenses = Number(data.total_expenses);
+
+        res.json({
+            totalIncome,
+            totalExpenses,
+            balance: totalIncome - totalExpenses,
+            transactionCount: Number(data.total_transactions),
+            recentTransactions: data.transactions
+        });
+
+    } catch (error) {
+        console.error("DASHBOARD ERROR:", error);
+        res.status(500).json({
+            message: "Unable to load dashboard."
+        });
+    }
+});
 module.exports = router;
